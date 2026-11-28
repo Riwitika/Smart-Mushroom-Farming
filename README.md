@@ -1,138 +1,136 @@
-# 🍄 Smart Mushroom Farming AI
+<div align="center">
 
-[![Android Build](https://img.shields.io/badge/Android-Jetpack%20Compose-3DDC84?logo=android&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Backend Engine](https://img.shields.io/badge/FastAPI-REST%20API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Database Sync](https://img.shields.io/badge/Firebase-Cloud%20Firestore-FFCA28?logo=firebase&logoColor=white)](https://firebase.google.com/)
-[![ML Framework](https://img.shields.io/badge/Python-scikit--learn-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![UI Dashboard](https://img.shields.io/badge/Streamlit-UI%20Dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+# 🍄 Smart Mushroom Farming
 
-An end-to-end, production-ready AI-powered IoT environmental monitoring and disease risk prediction system for mushroom cultivation.
+**Autonomous IoT Microclimate Telemetry & Predictive Fungal Health Analytics**
+
+A full-stack precision agro-technology platform monitoring cultivation parameters (temperature, humidity, ventilation, pH, and light), predicting disease risks via Scikit-Learn pipelines, and streaming real-time telemetry across Jetpack Compose mobile & Streamlit web dashboards.
 
 ---
 
-## 📌 Project Overview
+[![Kotlin](https://img.shields.io/badge/Kotlin-Android%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-ML%20Pipeline-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Production%20Engine-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Telemetry%20UI-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Cloud Firestore](https://img.shields.io/badge/Firestore-Live%20Sync-FFCA28?style=flat-square&logo=firebase&logoColor=black)](https://firebase.google.com/)
 
-Mushroom cultivation is highly sensitive to environmental factors. Tiny variations in temperature, humidity, ventilation, light, or pH can reduce crop yield or cause fungal disease outbreaks. 
+</div>
 
-This project provides a full-stack, AI-powered system designed to simulate sensor data from a mushroom cultivation room, run real-time diagnostics, and deliver actionable recommendations to growers:
+<br />
+
+## 🌟 Overview
+
+Mushroom cultivation requires strict environmental equilibrium. Minor deviations in ambient humidity or airflow trigger mold outbreaks and harvest spoilage. **Smart Mushroom Farming** bridges IoT sensors and predictive machine learning to detect adverse trends before crop loss occurs:
+
+- **Multiparameter Telemetry Ingestion:** Tracks temperature, relative humidity, air ventilation, substrate pH, and illumination.
+- **Predictive Risk Assessment:** Classifies growth stages into *Optimal*, *Moderate Risk*, or *Severe Contamination Risk* with probabilistic confidence scores.
+- **Dual Client Ecosystem:** A lightweight Material 3 Android app with native custom canvas visualizations and a Streamlit laboratory playground.
+- **Prescriptive Guidance:** Suggests precise automated actions (e.g. increase misting cycle by 15%, exhaust CO2, lower room temp by 2°C).
+
+---
+
+## 🏗️ Architecture & Dataflow
 
 ```mermaid
-graph TD
-    A[IoT Telemetry Sensor Readings] -->|Inputs| B(Android Client App & Streamlit UI)
-    B -->|POST /predict| C(FastAPI Production Engine)
-    C -->|Run Model| D[best_model.pkl + preprocessor.pkl]
-    D -->|Return Inference| C
-    C -->|Response| B
-    B -->|Reactive StateFlow Sync| E[Cloud Firestore logs]
-    B -->|Tabbed View| F[Custom Canvas Pie & Line Charts]
+flowchart TD
+    subgraph IoT["🌡️ Cultivation Microclimate"]
+        S1[Temperature Sensor]
+        S2[Humidity Sensor]
+        S3[Ventilation / CO2 Sensor]
+        S4[Substrate pH Probe]
+        S5[Photodiode Lux Meter]
+    end
+
+    subgraph Core["⚡ Machine Learning & API Engine"]
+        API[FastAPI Gateway /predict]
+        Prep[StandardScaler Preprocessing Pipeline]
+        Model[Trained Classifier best_model.pkl]
+        Action[Prescriptive Logic Engine]
+
+        API --> Prep --> Model --> Action
+    end
+
+    subgraph Clients["📊 Client Interfaces"]
+        direction TB
+        App[Android Compose Client]
+        Streamlit[Streamlit Laboratory Dashboard]
+        DB[(Cloud Firestore Telemetry Logs)]
+    end
+
+    IoT -->|JSON Telemetry Payload| API
+    Action -->|Inference & Health Classification| App
+    Action -->|Inference & Health Classification| Streamlit
+    App -.->|Historical Sync| DB
+
+    style IoT fill:#0f172a,stroke:#38bdf8,color:#f8fafc
+    style Core fill:#1e1b4b,stroke:#a855f7,color:#f8fafc
+    style Clients fill:#1c1917,stroke:#10b981,color:#f8fafc
 ```
 
 ---
 
-## ⚡ Core Features
+## 📊 Optimal Environmental Thresholds
 
-### 1. Jetpack Compose Client Application
-*   **Dual-Tab Analytics Dashboard**: 
-    *   *Overview*: Displays active temperature, humidity, ventilation, pH, and light conditions with Material 3 status badges alongside AI recommendations.
-    *   *Analytics & Trends*: Renders custom **Canvas-drawn Pie Charts** for risk breakdowns and **Canvas Line Charts** mapping risk trends across flushes.
-*   **Persistent Historical Logs**: Complete database sync with real-time text query searching and chip filters (*Newest First*, *Healthy Only*, etc.).
-*   **Seamless Profile Preferences**: Built-in Firebase metadata display showing account creation dates, total logs, and dark theme preferences.
-
-### 2. Streamlit Web Dashboard
-*   Interactive sliders and dropdown controls to quickly test environmental conditions.
-*   Color-coded health status diagnostics (Good, Moderate, Bad).
-*   Visual comparison charts showing how current parameters align with optimal growth thresholds.
-
-### 3. Machine Learning Prediction Pipeline
-*   **Preprocessing (`preprocessing.py`)**: Implements StandardScaler pipelines caching features for consistent transformation mappings.
-*   **Inference Engine (`predict.py`)**: Runs vectorized predictions returning health statuses (*Healthy, Moderate, High Risk*), confidence scores, and action guidelines.
-*   **REST Wrapper API**: Formulates Pydantic input-validation constraints verifying telemetry criteria.
+| Parameter | Optimal Range | Critical Low | Critical High | Corrective Action |
+|:---|:---:|:---:|:---:|:---|
+| **Temperature** | 22°C – 26°C | < 18°C | > 29°C | Trigger Peltier cooling / heat mat |
+| **Humidity** | 85% – 95% | < 75% | > 98% | Cycle ultrasonic humidifiers |
+| **Ventilation (CO2)** | 800 – 1200 ppm | — | > 2000 ppm | Engage exhaust fans / fresh air damper |
+| **Substrate pH** | 6.0 – 6.8 | < 5.2 | > 7.4 | Adjust calcium carbonate buffer |
+| **Light Exposure** | 500 – 1000 Lux | < 200 Lux | > 2000 Lux | Adjust 12h photoperiod LED arrays |
 
 ---
 
-## 🛠️ Technology Stack
+## 📱 Mobile App Highlights
 
-| Component | Framework / Library | Role |
-| :--- | :--- | :--- |
-| **Android UI** | Jetpack Compose (Kotlin) | Modern declarative UI design system |
-| **Web UI** | Streamlit (Python) | Interactive telemetry test dashboard |
-| **Networking** | Retrofit 2 + OkHttp | High-performance type-safe REST communication |
-| **DI Engine** | Hilt / Dagger | Dependency injection bindings |
-| **Analytics Engine** | Custom Android Canvas APIs | Zero-dependency responsive graphing |
-| **Backend REST** | FastAPI (Python) | Production-ready model execution wrapper |
-| **Database** | Firebase Auth + Cloud Firestore | Real-time user logs & authentication gateways |
-| **Inference Model** | scikit-learn (Random Forest) | Climatic disease probability calculator |
+- **Dual-Tab Analytics:** Smooth toggle between real-time environmental dial gauges and long-term trend analysis.
+- **Custom Canvas Charts:** Native zero-dependency Jetpack Compose `Canvas` rendering for:
+  - Fungal risk distribution pie charts.
+  - Multi-flush historical parameter line graphs.
+- **Offline Resilient:** Telemetry cache with automatic Cloud Firestore reconciliation when connectivity restores.
 
 ---
 
-## 📂 Repository Structure
+## 💻 Tech Stack
 
-```text
-├── backend/                  # FastAPI App REST service
-│   ├── app.py                # Main API routes (Health, /predict)
-│   └── schemas.py            # Pydantic schema validation contracts
-├── models/                   # Cached Preprocessor & Model binaries
-│   ├── best_model.pkl
-│   └── preprocessor.pkl
-├── smart-mushroom-farming-android/   # Jetpack Compose App Project
-│   ├── app/                  # Main Android module
-│   │   └── src/main/java/com/smart/mushroomfarming
-│   │       ├── config/       # Base App URLs (production endpoints)
-│   │       ├── data/         # Retrofit API clients & Repositories
-│   │       └── ui/           # Compose screens (Dashboard, Predict, History, Settings)
-├── app.py                    # Streamlit web dashboard
-├── predict.py                # Command-line prediction wrapper
-├── preprocessing.py          # Data scaling pipelines
-├── train.py                  # Training execution logic
-└── README.md                 # Project Documentation
-```
+- **Android:** Kotlin, Jetpack Compose, Material 3, ViewModel, StateFlow, Retrofit2, Coroutines.
+- **Backend & ML:** Python 3.10+, FastAPI, Scikit-Learn, Pandas, NumPy, Joblib, Pydantic.
+- **Web Simulation:** Streamlit, Altair / Plotly.
+- **Database:** Firebase Authentication & Cloud Firestore.
 
 ---
 
-## 🚀 Setup & Execution Guide
+## 🚀 Quickstart
 
-### 1. Launching the Backend REST API
-Ensure you have Python 3.9+ installed. Run the following inside the root directory:
+### 1. Launch Inference API
+
 ```bash
+git clone https://github.com/Riwitika/Smart-Mushroom-Farming.git
+cd Smart-Mushroom-Farming
+
 # Install dependencies
-pip install -r backend/requirements.txt
+python3 -m venv venv && source venv/bin/activate
+pip install -r backend/requirements.txt  # or install fastapi uvicorn scikit-learn pandas
 
-# Run FastAPI local server
-uvicorn backend.app:app --host 0.0.0.0 --port 8000
+# Run FastAPI server
+uvicorn app:app --host 0.0.0.0 --port 8000 --reload
 ```
-API endpoints will be exposed at `http://localhost:8000/docs`.
 
-### 2. Launching the Streamlit Web Dashboard
+### 2. Launch Streamlit Laboratory UI
+
 ```bash
-# Install Streamlit and visualization libs
-pip install streamlit pandas numpy matplotlib seaborn scikit-learn
-
-# Run Web Dashboard
 streamlit run app.py
 ```
-The app will open in your browser at `http://localhost:8501`.
 
-### 3. Building the Android Client Application
-1.  Open the `smart-mushroom-farming-android/` directory in **Android Studio**.
-2.  Add your Firebase configuration file `google-services.json` inside the `app/` directory module.
-3.  Ensure your base API address inside `AppConfig.kt` points to your active backend host URL:
-    ```kotlin
-    object AppConfig {
-        const val BASE_URL = "https://smart-mushroom-farming.onrender.com/"
-    }
-    ```
-4.  Build and run the project:
-    ```bash
-    ./gradlew assembleDebug
-    ```
+### 3. Run Android Application
+
+1. Open `smart-mushroom-farming-android/` in **Android Studio**.
+2. Configure your local backend address inside `Constants.kt`.
+3. Build and launch on any Android 8.0+ device or emulator.
 
 ---
 
-## 👨‍💻 Author
-**Riwitika Gupta**
-**Paras Jain**
-
----
-
-## 📝 License
-This project is open-source and available under the MIT License.
+<div align="center">
+<sub>Designed & Maintained by <a href="https://github.com/Riwitika">Riwitika</a></sub>
+</div>
