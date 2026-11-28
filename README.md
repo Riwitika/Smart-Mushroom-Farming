@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍄 Smart Mushroom Farming
+# Smart Mushroom Farming
 
 **Autonomous IoT Microclimate Telemetry & Predictive Fungal Health Analytics**
 
@@ -19,7 +19,7 @@ A full-stack precision agro-technology platform monitoring cultivation parameter
 
 <br />
 
-## 🌟 Overview
+## Overview
 
 Mushroom cultivation requires strict environmental equilibrium. Minor deviations in ambient humidity or airflow trigger mold outbreaks and harvest spoilage. **Smart Mushroom Farming** bridges IoT sensors and predictive machine learning to detect adverse trends before crop loss occurs:
 
@@ -30,11 +30,11 @@ Mushroom cultivation requires strict environmental equilibrium. Minor deviations
 
 ---
 
-## 🏗️ Architecture & Dataflow
+## Architecture & Dataflow
 
 ```mermaid
 flowchart TD
-    subgraph IoT["🌡️ Cultivation Microclimate"]
+    subgraph IoT["Cultivation Microclimate Sensors"]
         S1[Temperature Sensor]
         S2[Humidity Sensor]
         S3[Ventilation / CO2 Sensor]
@@ -42,7 +42,7 @@ flowchart TD
         S5[Photodiode Lux Meter]
     end
 
-    subgraph Core["⚡ Machine Learning & API Engine"]
+    subgraph Core["Machine Learning & API Engine"]
         API[FastAPI Gateway /predict]
         Prep[StandardScaler Preprocessing Pipeline]
         Model[Trained Classifier best_model.pkl]
@@ -51,7 +51,7 @@ flowchart TD
         API --> Prep --> Model --> Action
     end
 
-    subgraph Clients["📊 Client Interfaces"]
+    subgraph Clients["Client Interfaces"]
         direction TB
         App[Android Compose Client]
         Streamlit[Streamlit Laboratory Dashboard]
@@ -70,7 +70,7 @@ flowchart TD
 
 ---
 
-## 📊 Optimal Environmental Thresholds
+## Optimal Environmental Thresholds
 
 | Parameter | Optimal Range | Critical Low | Critical High | Corrective Action |
 |:---|:---:|:---:|:---:|:---|
@@ -82,7 +82,7 @@ flowchart TD
 
 ---
 
-## 📱 Mobile App Highlights
+## Mobile App Capabilities
 
 - **Dual-Tab Analytics:** Smooth toggle between real-time environmental dial gauges and long-term trend analysis.
 - **Custom Canvas Charts:** Native zero-dependency Jetpack Compose `Canvas` rendering for:
@@ -92,7 +92,7 @@ flowchart TD
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **Android:** Kotlin, Jetpack Compose, Material 3, ViewModel, StateFlow, Retrofit2, Coroutines.
 - **Backend & ML:** Python 3.10+, FastAPI, Scikit-Learn, Pandas, NumPy, Joblib, Pydantic.
@@ -101,7 +101,7 @@ flowchart TD
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 ### 1. Launch Inference API
 
@@ -111,7 +111,7 @@ cd Smart-Mushroom-Farming
 
 # Install dependencies
 python3 -m venv venv && source venv/bin/activate
-pip install -r backend/requirements.txt  # or install fastapi uvicorn scikit-learn pandas
+pip install -r backend/requirements.txt
 
 # Run FastAPI server
 uvicorn app:app --host 0.0.0.0 --port 8000 --reload
